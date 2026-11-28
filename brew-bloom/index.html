@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brew & Bloom Café | Demo Project by NEX DEV</title>
+    <!-- Elegant Google Fonts: Playfair Display for headings, Plus Jakarta Sans for clean body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- =========================================
+         EMBEDDED CSS STYLING
+         ========================================= -->
+    <style>
+        /* 1. Color Palette & Variables */
+        :root {
+            --coffee-dark: #2C1E16;     /* Rich Espresso Brown */
+            --coffee-medium: #5C4033;   /* Warm Roasted Coffee */
+            --coffee-accent: #C68B59;   /* Caramel / Latte Accent */
+            --cream-bg: #FAF6F0;        /* Soft Warm Cream */
+            --beige-light: #F2E8DC;     /* Warm Soft Beige */
+            --white: #FFFFFF;
+            --text-dark: #2B211A;
+            --text-muted: #6B5B50;
+            --border-soft: #E5D7C8;
+            --whatsapp-green: #25D366;
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        /* 2. Global Reset & Smooth Scrolling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            background-color: var(--cream-bg);
+            color: var(--text-dark);
+            line-height: 1.65;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 22px;
+        }
+
+        .section {
+            padding: 85px 0;
+        }
+
+        .bg-beige {
+            background-color: var(--beige-light);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 620px;
+            margin: 0 auto 50px auto;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--coffee-accent);
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-size: 2.35rem;
+            color: var(--coffee-dark);
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* 3. Top Portfolio Demo Banner */
+        .demo-banner {
+            background-color: var(--coffee-dark);
+            color: var(--beige-light);
+            text-align: center;
+            font-size: 0.82rem;
+            padding: 8px 15px;
+            letter-spacing: 0.3px;
+        }
+
+        .demo-banner strong {
+            color: var(--coffee-accent);
+        }
+
+        /* 4. Header & Navigation */
+        .site-header {
+            position: sticky;
+            top: 0;
+            background-color: rgba(250, 246, 240, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-soft);
+            z-index: 1000;
+            padding: 16px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--coffee-dark);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--coffee-accent);
+            font-style: italic;
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .main-nav a:hover {
+            color: var(--coffee-accent);
+        }
+
+        /* Mobile Hamburger Button */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .menu-toggle span {
+            width: 26px;
+            height: 2.5px;
+            background-color: var(--coffee-dark);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        /* 5. Buttons */
+        .btn {
+            display: inline-block;
+            padding: 13px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.95rem;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--coffee-accent);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #b07645;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-light {
+            border-color: var(--white);
+            color: var(--white);
+            background-color: transparent;
+        }
+
+        .btn-outline-light:hover {
+            background-color: var(--white);
+            color: var(--coffee-dark);
+        }
+
+        /* 6. Hero Section */
+        .hero {
+            position: relative;
+            min-height: 82vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            background: linear-gradient(rgba(44, 30, 22, 0.65), rgba(44, 30, 22, 0.72)),
+                        url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            padding: 80px 20px;
+        }
+
+        .hero-content {
+            max-width: 720px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.3rem;
+            line-height: 1.18;
+            margin-bottom: 18px;
+            color: var(--white);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #f3eae0;
+            margin-bottom: 34px;
+            max-width: 580px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* 7. Our Story Section */
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .story-img {
+            width: 100%;
+            height: 410px;
+            object-fit: cover;
+            border-radius: var(--radius);
+            box-shadow: 0 14px 30px rgba(44, 30, 22, 0.12);
+        }
+
+        .story-text h2 {
+            font-size: 2.2rem;
+            color: var(--coffee-dark);
+            margin-bottom: 18px;
+        }
+
+        .story-text p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-size: 1.02rem;
+        }
+
+        .story-highlights {
+            display: flex;
+            gap: 30px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-soft);
+        }
+
+        .highlight-item strong {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.45rem;
+            color: var(--coffee-accent);
+        }
+
+        .highlight-item span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* 8. Our Menu Section */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+        }
+
+        .menu-category {
+            background-color: var(--white);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: 0 6px 18px rgba(44, 30, 22, 0.04);
+        }
+
+        .menu-category h3 {
+            font-size: 1.4rem;
+            color: var(--coffee-dark);
+            padding-bottom: 12px;
+            margin-bottom: 18px;
+            border-bottom: 2px solid var(--beige-light);
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .menu-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .item-details h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .item-details p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .item-price {
+            font-weight: 700;
+            color: var(--coffee-medium);
+            white-space: nowrap;
+        }
+
+        .demo-price-note {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* 9. Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-card {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            height: 270px;
+            box-shadow: 0 8px 20px rgba(44, 30, 22, 0.08);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(44, 30, 22, 0.85));
+            color: var(--white);
+            padding: 20px 16px 14px;
+            font-size: 0.92rem;
+            font-weight: 500;
+        }
+
+        /* 10. Opening Hours & Contact Layout */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 35px;
+        }
+
+        .info-card {
+            background-color: var(--white);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius);
+            padding: 36px;
+            box-shadow: 0 6px 18px rgba(44, 30, 22, 0.04);
+        }
+
+        .info-card h3 {
+            font-size: 1.65rem;
+            color: var(--coffee-dark);
+            margin-bottom: 18px;
+        }
+
+        .hours-list {
+            list-style: none;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px dashed var(--border-soft);
+            font-size: 0.95rem;
+        }
+
+        .hours-list li:last-child {
+            border-bottom: none;
+        }
+
+        .hours-day {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .hours-time {
+            color: var(--coffee-medium);
+            font-weight: 500;
+        }
+
+        .demo-tag {
+            display: inline-block;
+            background-color: var(--beige-light);
+            color: var(--coffee-medium);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+        }
+
+        .contact-item {
+            margin-bottom: 14px;
+            color: var(--text-muted);
+            font-size: 0.96rem;
+        }
+
+        .contact-item strong {
+            color: var(--text-dark);
+        }
+
+        /* WhatsApp Demo Button */
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: var(--whatsapp-green);
+            color: var(--white);
+            padding: 13px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-top: 15px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1ebe5d;
+            transform: translateY(-2px);
+        }
+
+        .whatsapp-feedback {
+            display: none;
+            margin-top: 14px;
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #166534;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+        }
+
+        /* 11. Footer */
+        .site-footer {
+            background-color: var(--coffee-dark);
+            color: var(--beige-light);
+            text-align: center;
+            padding: 36px 20px;
+            font-size: 0.9rem;
+        }
+
+        .site-footer p + p {
+            margin-top: 6px;
+            font-size: 0.82rem;
+            color: #bbaaa0;
+        }
+
+        /* 12. Responsive Design for Mobile & Tablet */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .main-nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--cream-bg);
+                border-bottom: 1px solid var(--border-soft);
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+            }
+
+            .main-nav.active {
+                display: block;
+            }
+
+            .main-nav ul {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+
+            .story-grid,
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .story-img {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Portfolio Demonstration Banner -->
+    <div class="demo-banner">
+        Portfolio Demonstration Project by <strong>NEX DEV</strong> — Fictional Café Branding & Demo Details
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="#home" class="logo">Brew & <span>Bloom</span></a>
+
+            <nav class="main-nav" id="mainNav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#story">Our Story</a></li>
+                    <li><a href="#menu">Our Menu</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#hours-contact">Hours & Contact</a></li>
+                </ul>
+            </nav>
+
+            <!-- Hamburger Menu Icon for Mobile -->
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Home / Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <span class="hero-badge">Artisanal Coffee & Handcrafted Pastries (Demo)</span>
+                <h1>Slow Mornings, Warm Cups & Freshly Baked Blooms</h1>
+                <p>Step into a cozy neighborhood sanctuary where ethically roasted beans meet flaky, golden-baked treats every single morning.</p>
+                <div class="hero-buttons">
+                    <a href="#menu" class="btn btn-primary">Explore Our Menu</a>
+                    <a href="#hours-contact" class="btn btn-outline-light">Visit Us Today</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Our Story Section -->
+        <section id="story" class="section">
+            <div class="container story-grid">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80" alt="Warm cozy interior of Brew and Bloom Cafe" class="story-img">
+                </div>
+                <div class="story-text">
+                    <span class="section-tag">Our Story</span>
+                    <h2>Rooted in Warmth & Craftsmanship</h2>
+                    <p>Founded as a fictional neighborhood gathering spot for the <strong>NEX DEV</strong> portfolio, <strong>Brew & Bloom Café</strong> was inspired by the simple joy of unhurried conversation over a perfectly poured latte.</p>
+                    <p>From small-batch roasted espresso blends to buttery croissants baked fresh at dawn, every detail is designed to feel welcoming, comforting, and memorable.</p>
+                    <div class="story-highlights">
+                        <div class="highlight-item">
+                            <strong>100%</strong>
+                            <span>Arabica Demo Roasts</span>
+                        </div>
+                        <div class="highlight-item">
+                            <strong>Daily</strong>
+                            <span>Fresh Morning Bakes</span>
+                        </div>
+                        <div class="highlight-item">
+                            <strong>Cozy</strong>
+                            <span>Wi-Fi & Reading Nooks</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Our Menu Section -->
+        <section id="menu" class="section bg-beige">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Curated Selection</span>
+                    <h2 class="section-title">Our Café Menu</h2>
+                    <p class="section-subtitle">Crafted to order with rich flavors and wholesome ingredients.</p>
+                </div>
+
+                <div class="menu-grid">
+                    <!-- Category 1: Hot Coffee -->
+                    <div class="menu-category">
+                        <h3>☕ Signature Coffee</h3>
+                        <div class="menu-item">
+                            <div class="item-details">
+                                <h4>Velvet Honey Latte</h4>
+                                <p>Double espresso, steamed milk, wildflower honey drizzle</p>
+                            </div>
+                            <span class="item-price">$4.75</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-details">
+                                <h4>Classic Cappuccino</h4>
+                                <p>Rich espresso topped with airy, velvety microfoam</p>
+                            </div>
+                            <span class="item-price">$4.25</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-details">
+                                <h4>Caramel Cortado</h4>
+                                <p>Equal parts warm milk and espresso with house caramel</p>
+                            </div>
+                            <span class="item-price">$4.50</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 2: Artisanal Tea -->
+                    <div class="menu-category">
+                        <h3>🍵 Loose-Leaf Tea</h3>
+                        <div class="menu-item">
+                            <div class="item-details">
+                                <h4>Earl Grey Rose</h4>
+                                <p>Black bergamot tea infused with dried rose petals</p>
+                            </div>
+                            <span class="item-price">$3.95</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-details">
+                                <h4>Ceremonial Matcha Latte</h4>
+                                <p>Stone-ground green tea whisked with creamy oat milk</p>
+                            </div>
+                            <span class="item-price">$5.25</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-details">
+                                <h4>Chamomile Vanilla</h4>
+                                <p>Soothing herbal blossoms with a hint of sweet vanilla</p>
+                            </div>
+                            <span class="item-price">$3.75</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 3: Iced Drinks -->
+                    <div class="menu-category">
+                        <h3>🧊 Iced Refreshers</h3>
+                        <div class="menu-item">
+                            <div class="item-details">
+                                <h4>Iced Vanilla Cold Brew</h4>
+                                <p>16-hour slow-steeped coffee with sweet cream float</p>
+                            </div>
+                            <span class="item-price">$4.95</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-details">
+                                <h4>Iced Brown Sugar Shaken Espresso</h4>
+                                <p>Chilled espresso shaken with cinnamon & brown sugar</p>
+                            </div>
+                            <span class="item-price">$5.15</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-details">
+                                <h4>Hibiscus Berry Iced Tea</h4>
+                                <p>Tart hibiscus brew shaken with fresh crushed berries</p>
+                            </div>
+                            <span class="item-price">$4.35</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 4: Pastries -->
+                    <div class="menu-category">
+                        <h3>🥐 Fresh Pastries</h3>
+                        <div class="menu-item">
+                            <div class="item-details">
+                                <h4>Almond Blossom Croissant</h4>
+                                <p>Flaky butter pastry filled with sweet toasted almond cream</p>
+                            </div>
+                            <span class="item-price">$4.50</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-details">
+                                <h4>Cinnamon Cardamom Bun</h4>
+                                <p>Soft braided brioche glazed with warm spiced sugar</p>
+                            </div>
+                            <span class="item-price">$4.25</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-details">
+                                <h4>Dark Chocolate Banana Muffin</h4>
+                                <p>Moist bakery muffin studded with rich dark chocolate chunks</p>
+                            </div>
+                            <span class="item-price">$3.85</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="demo-price-note">* Note: All menu items and prices displayed above are fictional demo content created for portfolio showcase purposes.</p>
+            </div>
+        </section>
+
+        <!-- 4. Gallery Section -->
+        <section id="gallery" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Visual Moments</span>
+                    <h2 class="section-title">Inside Brew & Bloom</h2>
+                    <p class="section-subtitle">A glimpse at our daily pours, warm lighting, and bakery counter.</p>
+                </div>
+
+                <div class="gallery-grid">
+                    <div class="gallery-card">
+                        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=80" alt="Latte art poured into a ceramic cup">
+                        <div class="gallery-caption">Hand-Poured Latte Art</div>
+                    </div>
+                    <div class="gallery-card">
+                        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80" alt="Freshly baked golden croissants">
+                        <div class="gallery-caption">Morning Croissant Batch</div>
+                    </div>
+                    <div class="gallery-card">
+                        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80" alt="Iced coffee with cream swirl">
+                        <div class="gallery-caption">Chilled Signature Cold Brew</div>
+                    </div>
+                    <div class="gallery-card">
+                        <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=700&q=80" alt="Sunlit wooden cafe table and coffee">
+                        <div class="gallery-caption">Cozy Corner Seating</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5 & 6. Opening Hours & Contact Section -->
+        <section id="hours-contact" class="section bg-beige">
+            <div class="container info-grid">
+                <!-- Opening Hours Card -->
+                <div class="info-card">
+                    <span class="demo-tag">Demo Schedule</span>
+                    <h3>Opening Hours</h3>
+                    <ul class="hours-list">
+                        <li>
+                            <span class="hours-day">Monday – Friday</span>
+                            <span class="hours-time">7:00 AM – 7:00 PM</span>
+                        </li>
+                        <li>
+                            <span class="hours-day">Saturday</span>
+                            <span class="hours-time">8:00 AM – 8:00 PM</span>
+                        </li>
+                        <li>
+                            <span class="hours-day">Sunday</span>
+                            <span class="hours-time">8:30 AM – 5:00 PM</span>
+                        </li>
+                        <li>
+                            <span class="hours-day">Public Holidays</span>
+                            <span class="hours-time">9:00 AM – 4:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Contact & WhatsApp Demo Card -->
+                <div class="info-card">
+                    <span class="demo-tag">Fictional Demo Contact Details</span>
+                    <h3>Visit & Connect</h3>
+                    <p class="contact-item"><strong>📍 Location:</strong> 18 Acacia Bloom Lane, Victoria Island, Lagos (Demo Address)</p>
+                    <p class="contact-item"><strong>📞 Phone:</strong> +234 800 123 4567 (Demo Placeholder)</p>
+                    <p class="contact-item"><strong>✉️ Email:</strong> hello@brewandbloom-demo.com</p>
+                    <p class="contact-item">Have a question about group seating or custom pastry boxes? Send a quick demo message below:</p>
+
+                    <!-- WhatsApp Enquiry Button (Demo Placeholder) -->
+                    <button type="button" id="whatsappDemoBtn" class="btn-whatsapp">
+                        💬 WhatsApp Enquiry (Demo Placeholder)
+                    </button>
+
+                    <div id="whatsappFeedback" class="whatsapp-feedback">
+                        <strong>Demo Action Triggered:</strong> In a live client website, this button opens WhatsApp directly to chat with the café (using placeholder number <em>+234 800 123 4567</em>).
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 Brew & Bloom Café (Fictional Demo Website). Designed & Built by <strong>NEX DEV</strong>.</p>
+            <p>All photos, prices, and business details are for portfolio demonstration purposes only.</p>
+        </div>
+    </footer>
+
+    <!-- =========================================
+         EMBEDDED JAVASCRIPT
+         ========================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobile Hamburger Menu Toggle
+            const menuToggle = document.getElementById('menuToggle');
+            const mainNav = document.getElementById('mainNav');
+
+            if (menuToggle && mainNav) {
+                menuToggle.addEventListener('click', () => {
+                    mainNav.classList.toggle('active');
+                });
+
+                // Close mobile menu automatically after clicking a navigation link
+                mainNav.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mainNav.classList.remove('active');
+                    });
+                });
+            }
+
+            // 2. Demo WhatsApp Enquiry Button Behaviour
+            const whatsappBtn = document.getElementById('whatsappDemoBtn');
+            const whatsappFeedback = document.getElementById('whatsappFeedback');
+
+            if (whatsappBtn && whatsappFeedback) {
+                whatsappBtn.addEventListener('click', () => {
+                    whatsappFeedback.style.display = 'block';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

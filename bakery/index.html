@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Crust Bakery | Portfolio Demo by Nex</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #c2410c; 
+            --primary-dark: #9a3412;
+            --accent: #fff7ed; 
+            --text-dark: #1c1917;
+            --text-muted: #78716c;
+            --bg-light: #fdfdfc;
+            --bg-white: #ffffff;
+            --border-color: #e7e5e4;
+            --error: #dc2626;
+            --success: #16a34a;
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-white);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Visible Keyboard Focus Styles for Accessibility */
+        a:focus-visible, 
+        button:focus-visible, 
+        input:focus-visible, 
+        textarea:focus-visible, 
+        select:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 3px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .bg-light {
+            background-color: var(--bg-light);
+        }
+
+        .section-title {
+            font-size: 2.75rem;
+            text-align: center;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+            letter-spacing: -0.01em;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 60px;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            font-size: 1.1rem;
+        }
+
+        /* Portfolio Demo Banner */
+        .demo-top-banner {
+            background-color: #1c1917;
+            color: #d6d3d1;
+            text-align: center;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 14px rgba(194, 65, 12, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-dark);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-dark);
+            background-color: var(--accent);
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        /* Header & Navigation */
+        .site-header {
+            position: sticky;
+            top: 0;
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 18px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .main-nav a:hover {
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            background-color: var(--primary);
+            color: white !important;
+            padding: 9px 20px;
+            border-radius: var(--radius);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .mobile-menu-toggle span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-dark);
+            border-radius: 2px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 0;
+            text-align: center;
+            background: linear-gradient(135deg, var(--accent) 0%, #fff 100%);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            color: var(--text-dark);
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 380px;
+            border-radius: var(--radius);
+            object-fit: cover;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05);
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .gallery-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+            border-color: #d6d3d1;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .gallery-info {
+            padding: 25px;
+            text-align: center;
+            flex-grow: 1;
+        }
+
+        .gallery-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .gallery-info p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Menu Section */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .menu-category {
+            background: var(--bg-white);
+            padding: 35px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+        }
+
+        .menu-category h3 {
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--accent);
+            color: var(--primary-dark);
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 18px;
+            gap: 15px;
+        }
+
+        .menu-item-name {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1.05rem;
+        }
+
+        .menu-item-price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.05rem;
+            white-space: nowrap;
+        }
+
+        .menu-item-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            border-bottom: 1px solid #f1f1f1;
+            padding-bottom: 15px;
+        }
+        
+        .menu-item-desc:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        /* Info & Opening Hours */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            background: var(--accent);
+            padding: 50px;
+            border-radius: var(--radius);
+            border: 1px solid #fed7aa;
+            margin-bottom: 60px;
+        }
+
+        .info-box h3 {
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+        }
+
+        .sample-notice {
+            font-size: 0.85rem;
+            color: var(--primary-dark);
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .info-box p, .info-box ul {
+            color: var(--text-dark);
+            font-size: 1.05rem;
+        }
+
+        .info-box ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .info-box li {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Enquiry Section */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 50px;
+            background: var(--bg-light);
+            padding: 50px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .contact-info h3 {
+            margin-bottom: 18px;
+            font-size: 1.5rem;
+        }
+
+        .contact-info p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 1.05rem;
+        }
+
+        .contact-details-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-details-list li {
+            font-weight: 500;
+            color: var(--text-dark);
+            background: var(--bg-white);
+            padding: 14px 18px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            font-size: 0.95rem;
+        }
+
+        .form-container {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .demo-badge {
+            background-color: #fff7ed;
+            border: 1px solid #fb923c;
+            color: #9a3412;
+            padding: 12px 18px;
+            border-radius: var(--radius);
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .enquiry-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 14px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 1rem;
+            background-color: var(--bg-white);
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.1);
+        }
+
+        .error-message {
+            color: var(--error);
+            font-size: 0.85rem;
+            min-height: 1.2rem;
+        }
+
+        .success-message {
+            color: var(--success);
+            font-weight: 600;
+            text-align: center;
+            background: #f0fdf4;
+            padding: 14px;
+            border-radius: var(--radius);
+            border: 2px solid #bbf7d0;
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: var(--text-dark);
+            color: white;
+            text-align: center;
+            padding: 50px 0;
+            font-size: 0.95rem;
+        }
+
+        .site-footer p + p {
+            margin-top: 10px;
+            color: #a8a29e;
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .site-header { padding: 15px 0; }
+            .nav-container { position: relative; }
+            
+            .main-nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-white);
+                border-bottom: 1px solid var(--border-color);
+                box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+                padding: 25px 20px;
+                margin-top: 15px;
+            }
+
+            .main-nav.active { display: block; }
+            .main-nav ul { flex-direction: column; gap: 18px; align-items: flex-start; }
+            .mobile-menu-toggle { display: flex; }
+
+            .section { padding: 60px 0; }
+            .section-title { font-size: 2.25rem; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-content p { font-size: 1.15rem; }
+
+            .about-grid, .info-grid, .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 30px;
+            }
+            .about-image { height: 300px; }
+            .info-grid { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Portfolio Banner Notice -->
+    <div class="demo-top-banner">
+        Portfolio Demonstration Project created by <strong>Nex</strong> (Building Websites for Nigerian & International Businesses)
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="#" class="logo">Global Crust Bakery</a>
+            <nav class="main-nav" id="mainNav" aria-label="Main Navigation">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">Our Story</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#contact" class="nav-cta">Enquire</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="container hero-content">
+                <h1>World-Class Baking, Freshly Made Daily</h1>
+                <p>Welcome to Global Crust Bakery, celebrating artisan traditions from around the world. We offer international breads, specialty cakes, and delicious pastries baked fresh every morning.</p>
+                <div class="hero-buttons">
+                    <a href="#menu" class="btn btn-primary">View International Menu</a>
+                    <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="container">
+                <h2 class="section-title">Our Story</h2>
+                <p class="section-subtitle">Crafting sweet moments with global flavor and care</p>
+                <div class="about-grid">
+                    <div class="about-text">
+                        <p>At Global Crust Bakery, we believe that exceptional baking unites cultures. Every morning, our bakers bring artisan techniques from different continents to life using wholesome, high-quality ingredients.</p>
+                        <p>Whether you are stopping by for a flaky European croissant, robust African bread, or artisan sourdough, we pour passion and dedication into every single crumb.</p>
+                        <a href="#contact" class="btn btn-primary">Place an Enquiry</a>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1599307767316-776533aa5470?q=80&w=600&auto=format&fit=crop" alt="Artisan baker at work in a professional kitchen" class="about-image" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f3f4f6%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%2378716c%22 font-family=%22sans-serif%22 font-size=%2218%22>Kitchen Image Unavailable</text></svg>'">
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Gallery Section -->
+        <section id="gallery" class="section bg-light">
+            <div class="container">
+                <h2 class="section-title">Product Gallery</h2>
+                <p class="section-subtitle">A glimpse of our international specialties and daily fresh bakes</p>
+                
+                <div class="gallery-grid">
+                    <div class="gallery-card">
+                        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=600&auto=format&fit=crop" alt="Flaky butter croissants and danishes" class="gallery-img" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f3f4f6%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%2378716c%22 font-family=%22sans-serif%22 font-size=%2216%22>Pastry Image Unavailable</text></svg>'">
+                        <div class="gallery-info">
+                            <h3>Artisan Pastries</h3>
+                            <p>Flaky butter croissants, danishes, and tarts inspired by European traditions.</p>
+                        </div>
+                    </div>
+                    <div class="gallery-card">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=600&auto=format&fit=crop" alt="Beautifully decorated celebration chocolate cake" class="gallery-img" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f3f4f6%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%2378716c%22 font-family=%22sans-serif%22 font-size=%2216%22>Cake Image Unavailable</text></svg>'">
+                        <div class="gallery-info">
+                            <h3>Celebration Cakes</h3>
+                            <p>Custom designs for birthdays, weddings, and global milestones.</p>
+                        </div>
+                    </div>
+                    <div class="gallery-card">
+                        <img src="https://images.unsplash.com/photo-1598373182133-52452f7691ef?q=80&w=600&auto=format&fit=crop" alt="Assorted artisan bread loaves" class="gallery-img" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f3f4f6%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%2378716c%22 font-family=%22sans-serif%22 font-size=%2216%22>Bread Image Unavailable</text></svg>'">
+                        <div class="gallery-info">
+                            <h3>Global Breads</h3>
+                            <p>Sourdoughs, focaccia, and wholesome loaves from diverse cultures.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu & Pricing Section -->
+        <section id="menu" class="section">
+            <div class="container">
+                <h2 class="section-title">International Menu</h2>
+                <p class="section-subtitle">Explore our delicious selections and starting sample prices (Fictional USD)</p>
+                
+                <div class="menu-grid">
+                    <!-- Category 1 -->
+                    <div class="menu-category">
+                        <h3>Cakes & Sweet Treats</h3>
+                        <div class="menu-item">
+                            <span class="menu-item-name">Classic Vanilla Layer Cake</span>
+                            <span class="menu-item-price">$35.00+</span>
+                        </div>
+                        <div class="menu-item-desc">Soft layers with rich buttercream icing.</div>
+
+                        <div class="menu-item">
+                            <span class="menu-item-name">Decadent Chocolate Fudge Cake</span>
+                            <span class="menu-item-price">$40.00+</span>
+                        </div>
+                        <div class="menu-item-desc">Decadent layers with chocolate ganache.</div>
+
+                        <div class="menu-item">
+                            <span class="menu-item-name">Assorted Cupcakes (Box of 6)</span>
+                            <span class="menu-item-price">$18.00</span>
+                        </div>
+                        <div class="menu-item-desc">Mix of vanilla, chocolate, and specialty flavors.</div>
+                    </div>
+
+                    <!-- Category 2 -->
+                    <div class="menu-category">
+                        <h3>Artisan Breads & Pastries</h3>
+                        <div class="menu-item">
+                            <span class="menu-item-name">Classic Sourdough Loaf</span>
+                            <span class="menu-item-price">$7.00</span>
+                        </div>
+                        <div class="menu-item-desc">Naturally fermented with a deep, chewy crust.</div>
+
+                        <div class="menu-item">
+                            <span class="menu-item-name">French Butter Croissant</span>
+                            <span class="menu-item-price">$4.00</span>
+                        </div>
+                        <div class="menu-item-desc">Flaky, golden, and baked fresh daily.</div>
+
+                        <div class="menu-item">
+                            <span class="menu-item-name">Mediterranean Focaccia</span>
+                            <span class="menu-item-price">$8.00</span>
+                        </div>
+                        <div class="menu-item-desc">Soft bread with olive oil, rosemary, and sea salt.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location & Hours Section -->
+        <section class="section bg-light">
+            <div class="container">
+                <div class="info-grid">
+                    <div class="info-box">
+                        <h3>📍 Location & Contact</h3>
+                        <div class="sample-notice">[Sample Business Information]</div>
+                        <p><strong>Address:</strong> [Insert Sample Street Address]</p>
+                        <p style="margin-top: 10px;"><strong>City/Country:</strong> [Insert Sample City, Country]</p>
+                        <p style="margin-top: 10px;"><strong>Phone/WhatsApp:</strong> [Insert Sample Contact Number]</p>
+                    </div>
+                    <div class="info-box">
+                        <h3>⏰ Opening Hours</h3>
+                        <div class="sample-notice">[Sample Business Schedule]</div>
+                        <ul>
+                            <li><span>Monday – Friday:</span> <span>7:00 AM – 6:00 PM</span></li>
+                            <li><span>Saturday:</span> <span>8:00 AM – 5:00 PM</span></li>
+                            <li><span>Sunday:</span> <span>8:00 AM – 2:00 PM</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact / Enquiry Section -->
+        <section id="contact" class="section">
+            <div class="container">
+                <h2 class="section-title">Send Us an Enquiry</h2>
+                <p class="section-subtitle">Have a custom order or question? Reach out globally!</p>
+                
+                <div class="contact-wrapper">
+                    <div class="contact-info">
+                        <h3>We'd Love to Hear From You</h3>
+                        <p>Whether you want to reserve a custom cake or discuss catering for an event, fill out our demonstration enquiry form below.</p>
+                        <ul class="contact-details-list">
+                            <li>💬 WhatsApp: [Sample WhatsApp Link]</li>
+                            <li>📧 Email: [Sample Email Address]</li>
+                            <li>🌐 Order Online: [Sample Website Link]</li>
+                        </ul>
+                    </div>
+
+                    <div class="form-container">
+                        <div class="demo-badge">⚠️ Frontend Demo Form (Simulated Submission Only)</div>
+                        <form id="enquiryForm" class="enquiry-form" novalidate>
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" name="name" required placeholder="Enter your full name" aria-describedby="nameError" aria-invalid="false">
+                                <span class="error-message" id="nameError" aria-live="polite"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email or Phone Number (With Optional Country Code)</label>
+                                <input type="text" id="email" name="email" required placeholder="e.g. name@example.com or +1234567890" aria-describedby="emailError" aria-invalid="false">
+                                <span class="error-message" id="emailError" aria-live="polite"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="interest">Inquiry Type:</label>
+                                <select id="interest" name="interest">
+                                    <option value="cake">Custom Celebration Cake</option>
+                                    <option value="pastries">Artisan Pastries / Breads</option>
+                                    <option value="catering">Event Catering Enquiry</option>
+                                    <option value="general">General Question</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message">Message / Order Details</label>
+                                <textarea id="message" name="message" rows="4" required placeholder="Provide details about your inquiry..." aria-describedby="messageError" aria-invalid="false"></textarea>
+                                <span class="error-message" id="messageError" aria-live="polite"></span>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block">Send Enquiry (Demo)</button>
+                            <p id="formSuccess" class="success-message" style="display: none;" role="status" aria-live="polite">Thank you! Your demo form submission was successful.</p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 Global Crust Bakery. All rights reserved.</p>
+            <p>Portfolio Demonstration Website created by Nex (Building Websites for Nigerian & International Businesses).</p>
+        </div>
+    </footer>
+
+    <!-- Embedded JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle with Accessibility (aria-expanded update)
+            const menuToggle = document.getElementById('menuToggle');
+            const mainNav = document.getElementById('mainNav');
+
+            if (menuToggle && mainNav) {
+                menuToggle.addEventListener('click', () => {
+                    const isActive = mainNav.classList.toggle('active');
+                    menuToggle.setAttribute('aria-expanded', isActive);
+                });
+
+                // Close menu when clicking nav links on mobile
+                const navLinks = mainNav.querySelectorAll('a');
+                navLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mainNav.classList.remove('active');
+                        menuToggle.setAttribute('aria-expanded', 'false');
+                    });
+                });
+
+                // Close menu when Escape key is pressed, returning focus to toggle button
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && mainNav.classList.contains('active')) {
+                        mainNav.classList.remove('active');
+                        menuToggle.setAttribute('aria-expanded', 'false');
+                        menuToggle.focus();
+                    }
+                });
+            }
+
+            // Live form error clearing on user input
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const messageInput = document.getElementById('message');
+
+            const nameError = document.getElementById('nameError');
+            const emailError = document.getElementById('emailError');
+            const messageError = document.getElementById('messageError');
+
+            nameInput.addEventListener('input', () => {
+                if (nameInput.value.trim() !== '') {
+                    nameError.textContent = '';
+                    nameInput.setAttribute('aria-invalid', 'false');
+                }
+            });
+
+            emailInput.addEventListener('input', () => {
+                const contactVal = emailInput.value.trim();
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                const digitsOnly = contactVal.replace(/\D/g, '');
+                const phoneFormatRegex = /^\+?[0-9\s\-()]*$/;
+
+                if (contactVal !== '' && (emailRegex.test(contactVal) || (phoneFormatRegex.test(contactVal) && digitsOnly.length >= 7 && digitsOnly.length <= 15))) {
+                    emailError.textContent = '';
+                    emailInput.setAttribute('aria-invalid', 'false');
+                }
+            });
+
+            messageInput.addEventListener('input', () => {
+                if (messageInput.value.trim() !== '') {
+                    messageError.textContent = '';
+                    messageInput.setAttribute('aria-invalid', 'false');
+                }
+            });
+
+            // Demo Enquiry Form Validation & Accessible Error Handling
+            const enquiryForm = document.getElementById('enquiryForm');
+            if (enquiryForm) {
+                enquiryForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const successMsg = document.getElementById('formSuccess');
+
+                    // Reset previous error states
+                    nameError.textContent = '';
+                    emailError.textContent = '';
+                    messageError.textContent = '';
+                    
+                    nameInput.setAttribute('aria-invalid', 'false');
+                    emailInput.setAttribute('aria-invalid', 'false');
+                    messageInput.setAttribute('aria-invalid', 'false');
+                    
+                    successMsg.style.display = 'none';
+
+                    let isValid = true;
+                    let firstInvalidField = null;
+
+                    // Name validation
+                    if (nameInput.value.trim() === '') {
+                        nameError.textContent = 'Please enter your name.';
+                        nameInput.setAttribute('aria-invalid', 'true');
+                        isValid = false;
+                        if (!firstInvalidField) firstInvalidField = nameInput;
+                    }
+
+                    // Contact validation (Email or phone number with 7-15 digits ignoring formatting characters)
+                    const contactVal = emailInput.value.trim();
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    const digitsOnly = contactVal.replace(/\D/g, '');
+                    const phoneFormatRegex = /^\+?[0-9\s\-()]*$/;
+
+                    if (contactVal === '') {
+                        emailError.textContent = 'Please enter your email address or phone number.';
+                        emailInput.setAttribute('aria-invalid', 'true');
+                        isValid = false;
+                        if (!firstInvalidField) firstInvalidField = emailInput;
+                    } else {
+                        const isEmail = emailRegex.test(contactVal);
+                        const isPhoneFormat = phoneFormatRegex.test(contactVal);
+                        const hasValidDigitCount = digitsOnly.length >= 7 && digitsOnly.length <= 15;
+
+                        if (!isEmail && !(isPhoneFormat && hasValidDigitCount)) {
+                            emailError.textContent = 'Please enter a valid email address or a phone number with 7–15 digits.';
+                            emailInput.setAttribute('aria-invalid', 'true');
+                            isValid = false;
+                            if (!firstInvalidField) firstInvalidField = emailInput;
+                        }
+                    }
+
+                    // Message validation
+                    if (messageInput.value.trim() === '') {
+                        messageError.textContent = 'Please provide details about your inquiry.';
+                        messageInput.setAttribute('aria-invalid', 'true');
+                        isValid = false;
+                        if (!firstInvalidField) firstInvalidField = messageInput;
+                    }
+
+                    if (isValid) {
+                        successMsg.style.display = 'block';
+                        enquiryForm.reset();
+                        
+                        nameInput.setAttribute('aria-invalid', 'false');
+                        emailInput.setAttribute('aria-invalid', 'false');
+                        messageInput.setAttribute('aria-invalid', 'false');
+
+                        setTimeout(() => {
+                            successMsg.style.display = 'none';
+                        }, 5000);
+                    } else if (firstInvalidField) {
+                        firstInvalidField.focus();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

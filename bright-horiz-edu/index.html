@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bright Horizon Learning Centre | Demo Project</title>
+    <!-- Google Fonts for a clean, modern academic look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- =========================================
+         EMBEDDED CSS STYLING
+         ========================================= -->
+    <style>
+        /* 1. CSS Variables & Base Reset */
+        :root {
+            --primary: #1e3a8a;       /* Deep Academic Navy */
+            --primary-hover: #172554;
+            --accent: #d97706;        /* Warm Gold/Amber Highlight */
+            --text-dark: #1e293b;
+            --text-muted: #475569;
+            --bg-white: #ffffff;
+            --bg-light: #f8fafc;
+            --border-color: #e2e8f0;
+            --radius: 10px;
+            --transition: all 0.25s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-white);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 75px 0;
+        }
+
+        .bg-light {
+            background-color: var(--bg-light);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .section-title.left-align {
+            text-align: left;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 45px auto;
+        }
+
+        /* 2. Demo Banner & Navigation Header */
+        .demo-banner {
+            background-color: #0f172a;
+            color: #f8fafc;
+            text-align: center;
+            font-size: 0.85rem;
+            padding: 8px 15px;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .main-nav a:hover {
+            color: var(--primary);
+        }
+
+        .nav-btn {
+            background-color: var(--primary);
+            color: white !important;
+            padding: 9px 18px;
+            border-radius: var(--radius);
+        }
+
+        .nav-btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-dark);
+            border-radius: 2px;
+        }
+
+        /* 3. Buttons & Hero Section */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .hero {
+            padding: 95px 0;
+            text-align: center;
+            background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: #fef3c7;
+            color: #92400e;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: 2.65rem;
+            color: #0f172a;
+            max-width: 750px;
+            margin: 0 auto 20px auto;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 620px;
+            margin: 0 auto 32px auto;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* 4. About & Stats Grid */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-size: 1.05rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .stat-box {
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-color);
+            padding: 24px;
+            border-radius: var(--radius);
+            text-align: center;
+        }
+
+        .stat-box h3 {
+            font-size: 1.75rem;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .stat-box p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* 5. Programmes, Subjects & Why Us Grids */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 25px;
+        }
+
+        .card, .feature-box {
+            background-color: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 30px;
+            transition: var(--transition);
+        }
+
+        .card:hover, .feature-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(30, 58, 138, 0.08);
+        }
+
+        .card-tag {
+            display: inline-block;
+            background-color: #dbeafe;
+            color: var(--primary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+
+        .card h3, .feature-box h3 {
+            color: #0f172a;
+            margin-bottom: 12px;
+            font-size: 1.25rem;
+        }
+
+        .card p, .feature-box p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+        }
+
+        .card-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .card-link:hover {
+            color: var(--accent);
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
+        }
+
+        .subject-item {
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            color: var(--text-dark);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .subject-item:hover {
+            border-color: var(--primary);
+            background-color: #eff6ff;
+        }
+
+        /* 6. Contact & Enquiry Form */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 40px;
+            background-color: var(--bg-light);
+            padding: 40px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .contact-details h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .contact-details p {
+            margin-bottom: 14px;
+            color: var(--text-muted);
+        }
+
+        .enquiry-box {
+            background-color: var(--bg-white);
+            padding: 30px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .form-demo-note {
+            background-color: #fef3c7;
+            color: #92400e;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 6px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 11px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .error-text {
+            color: #dc2626;
+            font-size: 0.8rem;
+        }
+
+        .success-text {
+            color: #16a34a;
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 12px;
+            font-weight: 500;
+        }
+
+        /* 7. Footer & Mobile Responsiveness */
+        .site-footer {
+            background-color: #0f172a;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 28px 0;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .main-nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-white);
+                border-bottom: 1px solid var(--border-color);
+                padding: 20px;
+            }
+
+            .main-nav.active {
+                display: block;
+            }
+
+            .main-nav ul {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-grid,
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-layout {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Demo Banner -->
+    <div class="demo-banner">
+        Portfolio Demonstration Project by <strong>Nex.dev</strong> — Fictional Educational Centre Details
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="#home" class="logo">Bright Horizon<span>.edu</span></a>
+            
+            <nav class="main-nav" id="mainNav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#programmes">Programmes</a></li>
+                    <li><a href="#subjects">Subjects</a></li>
+                    <li><a href="#why-us">Why Us</a></li>
+                    <li><a href="#contact" class="nav-btn">Enquire Now</a></li>
+                </ul>
+            </nav>
+
+            <!-- Hamburger button for mobile screens -->
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Welcoming Homepage (Hero Section) -->
+        <section id="home" class="hero">
+            <div class="container hero-content">
+                <span class="hero-badge">Admissions Open for 2026/2027 (Demo)</span>
+                <h1>Unlock Your Academic Potential at Bright Horizon</h1>
+                <p>Personalized tutoring, exam preparation, and skill-building programmes designed to help students succeed with confidence.</p>
+                <div class="hero-actions">
+                    <a href="#programmes" class="btn btn-primary">Explore Programmes</a>
+                    <a href="#contact" class="btn btn-outline">Book a Free Consultation</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. About the Educational Centre -->
+        <section id="about" class="section">
+            <div class="container about-grid">
+                <div class="about-text">
+                    <h2 class="section-title left-align">About Our Centre</h2>
+                    <p>Founded as a supportive learning hub, <strong>Bright Horizon Learning Centre (Demo)</strong> bridges the gap between classroom instruction and individual mastery.</p>
+                    <p>We keep our class sizes small so every student receives tailored guidance, structured study plans, and regular progress feedback from experienced educators.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-box">
+                        <h3>15:1</h3>
+                        <p>Max Student-to-Tutor Ratio</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>95%</h3>
+                        <p>Exam Pass Rate (Demo Stat)</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>10+</h3>
+                        <p>Core & Tech Subjects</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Flexible</h3>
+                        <p>Weekday & Weekend Classes</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Courses and Programmes -->
+        <section id="programmes" class="section bg-light">
+            <div class="container">
+                <h2 class="section-title">Courses & Programmes</h2>
+                <p class="section-subtitle">Structured learning tracks tailored to different academic stages</p>
+
+                <div class="cards-grid">
+                    <article class="card">
+                        <span class="card-tag">Ages 11–14</span>
+                        <h3>Junior Foundation Track</h3>
+                        <p>Builds strong study habits and core fundamentals in mathematics, reading comprehension, and general science.</p>
+                        <a href="#contact" class="card-link select-prog" data-prog="Junior Foundation Track">Enquire about Foundation &rarr;</a>
+                    </article>
+
+                    <article class="card">
+                        <span class="card-tag">Ages 15–18</span>
+                        <h3>Senior Exam Preparation</h3>
+                        <p>Intensive coaching, past-paper drills, and time-management strategies for national and international secondary exams.</p>
+                        <a href="#contact" class="card-link select-prog" data-prog="Senior Exam Preparation">Enquire about Exam Prep &rarr;</a>
+                    </article>
+
+                    <article class="card">
+                        <span class="card-tag">All Levels</span>
+                        <h3>Digital & Coding Bootcamp</h3>
+                        <p>Beginner-friendly weekend workshops introducing web fundamentals, problem-solving, and computer literacy.</p>
+                        <a href="#contact" class="card-link select-prog" data-prog="Digital & Coding Bootcamp">Enquire about Bootcamp &rarr;</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Subjects Offered -->
+        <section id="subjects" class="section">
+            <div class="container">
+                <h2 class="section-title">Subjects Offered</h2>
+                <p class="section-subtitle">Comprehensive academic support across key disciplines</p>
+
+                <div class="subjects-grid">
+                    <div class="subject-item">📐 Mathematics & Further Maths</div>
+                    <div class="subject-item">🧬 Biology & Chemistry</div>
+                    <div class="subject-item">⚡ Physics</div>
+                    <div class="subject-item">📚 English Language & Literature</div>
+                    <div class="subject-item">💻 Computer Science & ICT</div>
+                    <div class="subject-item">📊 Economics & Business Studies</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Why Students Should Choose the Centre -->
+        <section id="why-us" class="section bg-light">
+            <div class="container">
+                <h2 class="section-title">Why Choose Bright Horizon?</h2>
+                <p class="section-subtitle">Focused on real understanding rather than rote memorization</p>
+
+                <div class="cards-grid">
+                    <div class="feature-box">
+                        <h3>Dedicated Mentors</h3>
+                        <p>Patient, qualified instructors who adapt teaching methods to match each student's learning pace.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3>Monthly Progress Reports</h3>
+                        <p>Clear assessments shared with students and parents to track strengths and target areas for improvement.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3>Modern Study Environment</h3>
+                        <p>Quiet, well-equipped classrooms and digital learning resources designed for distraction-free focus.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Contact and Enquiry Section -->
+        <section id="contact" class="section">
+            <div class="container">
+                <h2 class="section-title">Contact & Admissions Enquiry</h2>
+                <p class="section-subtitle">Have questions about schedules or fees? Send us a message below.</p>
+
+                <div class="contact-layout">
+                    <!-- Fictional Campus Details -->
+                    <div class="contact-details">
+                        <h3>Campus Information (Demo)</h3>
+                        <p><strong>📍 Address:</strong> 24 Knowledge Avenue, Ikeja, Lagos (Demo Location)</p>
+                        <p><strong>📞 Phone:</strong> +234 800 000 0000 (Demo Number)</p>
+                        <p><strong>✉️ Email:</strong> admissions@brighthorizon-demo.edu</p>
+                        <p><strong>🕒 Hours:</strong> Mon – Sat: 8:00 AM – 6:00 PM</p>
+                    </div>
+
+                    <!-- Enquiry Form -->
+                    <div class="enquiry-box">
+                        <div class="form-demo-note">Demo Form — Frontend Validation Simulation Only</div>
+                        <form id="eduEnquiryForm" novalidate>
+                            <div class="form-group">
+                                <label for="studentName">Student / Parent Name</label>
+                                <input type="text" id="studentName" required placeholder="Enter full name">
+                                <span class="error-text" id="nameErr"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="studentEmail">Email Address</label>
+                                <input type="email" id="studentEmail" required placeholder="Enter email address">
+                                <span class="error-text" id="emailErr"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="programmeSelect">Programme of Interest</label>
+                                <select id="programmeSelect">
+                                    <option value="Junior Foundation Track">Junior Foundation Track</option>
+                                    <option value="Senior Exam Preparation">Senior Exam Preparation</option>
+                                    <option value="Digital & Coding Bootcamp">Digital & Coding Bootcamp</option>
+                                    <option value="General Subject Tutoring">General Subject Tutoring</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="enquiryMsg">Questions or Message</label>
+                                <textarea id="enquiryMsg" rows="4" required placeholder="Tell us about the student's grade level or goals..."></textarea>
+                                <span class="error-text" id="msgErr"></span>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-full">Submit Enquiry</button>
+                            <p id="formFeedback" class="success-text" style="display: none;">Thank you! Your demo enquiry has been received.</p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 Bright Horizon Learning Centre (Demo Content). Designed & Built by <strong>Nex.dev</strong>.</p>
+        </div>
+    </footer>
+
+    <!-- =========================================
+         EMBEDDED JAVASCRIPT INTERACTIVITY
+         ========================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobile Navigation Toggle
+            const menuToggle = document.getElementById('menuToggle');
+            const mainNav = document.getElementById('mainNav');
+
+            if (menuToggle && mainNav) {
+                menuToggle.addEventListener('click', () => {
+                    mainNav.classList.toggle('active');
+                });
+
+                // Close mobile menu when a link is clicked
+                mainNav.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mainNav.classList.remove('active');
+                    });
+                });
+            }
+
+            // 2. Smart Programme Auto-Select from Course Cards
+            const programmeSelect = document.getElementById('programmeSelect');
+            const progLinks = document.querySelectorAll('.select-prog');
+
+            progLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    const chosenProg = link.getAttribute('data-prog');
+                    if (programmeSelect && chosenProg) {
+                        programmeSelect.value = chosenProg;
+                    }
+                });
+            });
+
+            // 3. Admissions Enquiry Form Validation
+            const eduForm = document.getElementById('eduEnquiryForm');
+            if (eduForm) {
+                eduForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+
+                    // Clear previous error messages
+                    document.getElementById('nameErr').textContent = '';
+                    document.getElementById('emailErr').textContent = '';
+                    document.getElementById('msgErr').textContent = '';
+                    const feedback = document.getElementById('formFeedback');
+                    feedback.style.display = 'none';
+
+                    const nameVal = document.getElementById('studentName').value.trim();
+                    const emailVal = document.getElementById('studentEmail').value.trim();
+                    const msgVal = document.getElementById('enquiryMsg').value.trim();
+
+                    let isValid = true;
+
+                    if (nameVal === '') {
+                        document.getElementById('nameErr').textContent = 'Please enter the student or parent name.';
+                        isValid = false;
+                    }
+
+                    if (emailVal === '') {
+                        document.getElementById('emailErr').textContent = 'Please enter an email address.';
+                        isValid = false;
+                    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+                        document.getElementById('emailErr').textContent = 'Please enter a valid email address.';
+                        isValid = false;
+                    }
+
+                    if (msgVal === '') {
+                        document.getElementById('msgErr').textContent = 'Please enter your message or questions.';
+                        isValid = false;
+                    }
+
+                    if (isValid) {
+                        feedback.style.display = 'block';
+                        eduForm.reset();
+                        setTimeout(() => {
+                            feedback.style.display = 'none';
+                        }, 5000);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nex | Beginner Web Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --text-dark: #1f2937;
+            --text-muted: #4b5563;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --border-color: #e2e8f0;
+            --error-color: #dc2626;
+            --success-color: #16a34a;
+            --demo-bg: #eff6ff;
+            --demo-border: #bfdbfe;
+            --demo-text: #1e40af;
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif, system-ui;
+            color: var(--text-dark);
+            background-color: var(--bg-white);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .section {
+            padding: 70px 0;
+        }
+
+        .bg-light {
+            background-color: var(--bg-light);
+        }
+
+        .section-title {
+            font-size: 2.25rem;
+            text-align: center;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-dark);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-dark);
+            background-color: #f1f5f9;
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 0.875rem;
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        /* Header & Navigation */
+        .site-header {
+            position: sticky;
+            top: 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .main-nav a:hover {
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            background-color: var(--primary);
+            color: white !important;
+            padding: 8px 16px;
+            border-radius: var(--radius);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .mobile-menu-toggle span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-dark);
+            border-radius: 2px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+            background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-content h1 {
+            font-size: 2.75rem;
+            margin-bottom: 20px;
+            color: #0f172a;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* About Section */
+        .about-text {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            background: var(--bg-light);
+            padding: 40px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .about-text p + p {
+            margin-top: 20px;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: var(--bg-white);
+            padding: 30px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.01);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px -4px rgba(37, 99, 235, 0.08);
+            border-color: #cbd5e1;
+        }
+
+        .service-card h3 {
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+            color: #0f172a;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px -4px rgba(37, 99, 235, 0.08);
+        }
+
+        .project-img-placeholder {
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .project-info {
+            padding: 25px;
+        }
+
+        .project-info h3 {
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+
+        .project-info p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        /* Pricing Section */
+        .pricing-container {
+            text-align: center;
+            background: var(--bg-light);
+            padding: 50px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .pricing-statement {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        /* Contact Section Layout */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 40px;
+            background: var(--bg-light);
+            padding: 40px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .contact-info h3 {
+            margin-bottom: 20px;
+            color: #0f172a;
+        }
+
+        .social-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .social-list a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: var(--transition);
+            background: var(--bg-white);
+            padding: 12px 16px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            display: block;
+        }
+
+        .social-list a:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        .form-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .demo-badge {
+            background-color: var(--demo-bg);
+            border: 1px solid var(--demo-border);
+            color: var(--demo-text);
+            padding: 10px 15px;
+            border-radius: var(--radius);
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .enquiry-form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: var(--bg-white);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .error-message {
+            color: var(--error-color);
+            font-size: 0.8rem;
+        }
+
+        .success-message {
+            color: var(--success-color);
+            font-weight: 500;
+            text-align: center;
+            margin-top: 10px;
+            background: #f0fdf4;
+            padding: 10px;
+            border-radius: var(--radius);
+            border: 1px solid #bbf7d0;
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-white);
+                border-bottom: 1px solid var(--border-color);
+                box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05);
+                padding: 20px;
+            }
+
+            .main-nav.active {
+                display: block;
+            }
+
+            .main-nav ul {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .mobile-menu-toggle {
+                display: flex;
+            }
+
+            .hero-content h1 {
+                font-size: 2.1rem;
+            }
+
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="#" class="logo">Nex.dev</a>
+            <nav class="main-nav" id="mainNav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#reviews-section">Reviews</a></li>
+                    <li><a href="#contact" class="nav-cta">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="container hero-content">
+                <h1>Need a Website for Your Business?</h1>
+                <p>I'm Nex, a beginner web developer helping individuals and small businesses build simple, attractive websites.</p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">View My Projects</a>
+                    <a href="#contact" class="btn btn-secondary">Contact Me</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="container">
+                <h2 class="section-title">About Me</h2>
+                <p class="section-subtitle">Get to know the developer behind the code</p>
+                <div class="about-text">
+                    <p>Hello! I am learning and developing my web development skills every single day. I enjoy turning ideas into functional websites that look clean and work smoothly on all devices.</p>
+                    <p>My goal is to help small business owners and individuals establish a strong, professional online presence without any unnecessary complexity.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="section bg-light">
+            <div class="container">
+                <h2 class="section-title">My Services</h2>
+                <p class="section-subtitle">Tailored solutions built with clean code and modern design</p>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <h3>Small Business Websites</h3>
+                        <p>Clean, professional sites to help local shops and service providers showcase what they do.</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>Bakery & Food Vendor Websites</h3>
+                        <p>Appetizing layouts displaying menus, specialties, and easy ways for customers to reach you.</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>Personal Portfolios</h3>
+                        <p>Showcase your creative work, resume, or skills with a sleek personal site.</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>Simple Informational Websites</h3>
+                        <p>Straightforward, easy-to-read websites designed to share essential information clearly.</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>Basic Landing Pages</h3>
+                        <p>Focused single-page designs built to highlight a specific product, event, or campaign.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section">
+            <div class="container">
+                <h2 class="section-title">My Projects</h2>
+                <p class="section-subtitle">Demonstration projects built while learning and practicing web development.</p>
+                
+                <div class="projects-grid">
+                    <!-- Project 1: Global Crust Bakery -->
+                    <div class="project-card">
+                        <div class="project-img-placeholder">
+                            <span>Global Crust Bakery Preview</span>
+                        </div>
+                        <div class="project-info">
+                            <h3>Global Crust Bakery</h3>
+                            <p>A responsive bakery website demonstration project featuring international products and accessible design.</p>
+                            <a href="bakery/index.html" class="btn btn-sm" target="_blank" rel="noopener">View Live Demo</a>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: Bright Horizon Learning Centre -->
+                    <div class="project-card">
+                        <div class="project-img-placeholder">
+                            <span>Bright Horizon Learning Centre Preview</span>
+                        </div>
+                        <div class="project-info">
+                            <h3>Bright Horizon Learning Centre</h3>
+                            <p>A responsive educational centre website demo showcasing academic programmes, subjects offered, centre highlights, and an admissions enquiry form.</p>
+                            <a href="bright-horiz-edu/index.html" class="btn btn-sm" target="_blank" rel="noopener">View Project</a>
+                        </div>
+                    </div>
+
+                    <!-- Project 3: Brew & Bloom Café -->
+                    <div class="project-card">
+                        <div class="project-img-placeholder">
+                            <span>Brew & Bloom Café Preview</span>
+                        </div>
+                        <div class="project-info">
+                            <h3>Brew & Bloom Café</h3>
+                            <p>A modern, warm coffee shop website demonstration featuring artisanal drinks, a seasonal menu, photo gallery, and opening hours.</p>
+                            <a href="brew-bloom/index.html" class="btn btn-sm" target="_blank" rel="noopener">View Project</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="section bg-light">
+            <div class="container">
+                <div class="pricing-container">
+                    <h2 class="section-title">Pricing</h2>
+                    <p class="pricing-statement">Prices depend on the website's features and requirements.</p>
+                    <a href="#contact" class="btn btn-primary">Request a Quote</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Simplified Play Store Style Reviews Section -->
+        <section id="reviews-section" class="section bg-light">
+            <div class="container">
+                <h2 class="section-title">Client Reviews</h2>
+                <p class="section-subtitle">Read feedback and ratings from clients or leave a review below.</p>
+
+                <div class="contact-wrapper" style="grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: start;">
+                    <!-- Leave a Review Form -->
+                    <div class="form-container" style="background: var(--bg-white); padding: 30px; border-radius: var(--radius); border: 1px solid var(--border-color);">
+                        <h3 style="margin-bottom: 15px; color: #0f172a;">Leave a Review</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;">Share your star rating and feedback.</p>
+                        <form id="clientReviewForm" class="enquiry-form">
+                            <div class="form-group">
+                                <label for="clientName">Your Name</label>
+                                <input type="text" id="clientName" required placeholder="Enter your name">
+                            </div>
+                            <div class="form-group">
+                                <label for="clientRating">Rating</label>
+                                <select id="clientRating">
+                                    <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
+                                    <option value="4">⭐⭐⭐⭐ (4/5)</option>
+                                    <option value="3">⭐⭐⭐ (3/5)</option>
+                                    <option value="2">⭐⭐ (2/5)</option>
+                                    <option value="1">⭐ (1/5)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="clientComment">Review</label>
+                                <textarea id="clientComment" rows="4" required placeholder="Write your review here..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Post Review</button>
+                            <p id="reviewNotice" class="success-message" style="display: none; background: #eff6ff; border-color: #bfdbfe; color: var(--demo-text);">Review posted successfully!</p>
+                        </form>
+                    </div>
+
+                    <!-- Public Reviews Stream -->
+                    <div style="background: var(--bg-white); padding: 30px; border-radius: var(--radius); border: 1px solid var(--border-color);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h3 style="color: #0f172a;">Customer Feedback</h3>
+                            <span id="ratingSummary" style="font-size: 0.9rem; font-weight: 600; color: var(--primary);"></span>
+                        </div>
+                        <div id="reviewsList">
+                            <p style="color: var(--text-muted); font-style: italic;" id="noReviewsMsg">No reviews yet. Be the first to leave a review!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="container">
+                <h2 class="section-title">Get in Touch</h2>
+                <p class="section-subtitle">Have a project in mind or want to talk about a website? Reach out below!</p>
+                
+                <div class="contact-wrapper">
+                    <div class="contact-info">
+                        <h3>Direct Links</h3>
+                        <ul class="social-list">
+                            <li><a href="#" target="_blank" rel="noopener">💬 WhatsApp: [Insert Phone Number]</a></li>
+                            <li><a href="#" target="_blank" rel="noopener">📸 Instagram: [Insert Handle]</a></li>
+                            <li><a href="#" target="_blank" rel="noopener">👥 Facebook: [Insert Profile/Page]</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="form-container">
+                        <div class="demo-badge">⚠️ Demo Enquiry Form (Frontend Simulation Only)</div>
+                        <form id="enquiryForm" class="enquiry-form" novalidate>
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" name="name" required placeholder="Enter your name">
+                                <span class="error-message" id="nameError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Your Email</label>
+                                <input type="email" id="email" name="email" required placeholder="Enter your email">
+                                <span class="error-message" id="emailError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message">Project Details / Message</label>
+                                <textarea id="message" name="message" rows="4" required placeholder="Tell me about what you need..."></textarea>
+                                <span class="error-message" id="messageError"></span>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block">Send Enquiry (Demo)</button>
+                            <p id="formSuccess" class="success-message" style="display: none;">Thank you! This demo form submission was successful.</p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 Nex. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Embedded JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('menuToggle');
+            const mainNav = document.getElementById('mainNav');
+
+            if (menuToggle && mainNav) {
+                menuToggle.addEventListener('click', () => {
+                    mainNav.classList.toggle('active');
+                });
+
+                const navLinks = mainNav.querySelectorAll('a');
+                navLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mainNav.classList.remove('active');
+                    });
+                });
+            }
+
+            // Enquiry Form Handling
+            const enquiryForm = document.getElementById('enquiryForm');
+            if (enquiryForm) {
+                enquiryForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+
+                    document.getElementById('nameError').textContent = '';
+                    document.getElementById('emailError').textContent = '';
+                    document.getElementById('messageError').textContent = '';
+                    const successMsg = document.getElementById('formSuccess');
+                    successMsg.style.display = 'none';
+
+                    const nameInput = document.getElementById('name');
+                    const emailInput = document.getElementById('email');
+                    const messageInput = document.getElementById('message');
+
+                    let isValid = true;
+
+                    if (nameInput.value.trim() === '') {
+                        document.getElementById('nameError').textContent = 'Please enter your name.';
+                        isValid = false;
+                    }
+
+                    const emailValue = emailInput.value.trim();
+                    if (emailValue === '') {
+                        document.getElementById('emailError').textContent = 'Please enter your email address.';
+                        isValid = false;
+                    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
+                        document.getElementById('emailError').textContent = 'Please enter a valid email address.';
+                        isValid = false;
+                    }
+
+                    if (messageInput.value.trim() === '') {
+                        document.getElementById('messageError').textContent = 'Please enter your project details or message.';
+                        isValid = false;
+                    }
+
+                    if (isValid) {
+                        successMsg.style.display = 'block';
+                        enquiryForm.reset();
+                        setTimeout(() => {
+                            successMsg.style.display = 'none';
+                        }, 5000);
+                    }
+                });
+            }
+
+            // Simplified Play Store Style Reviews & Developer Replies Handling
+            const clientReviewForm = document.getElementById('clientReviewForm');
+            const reviewsList = document.getElementById('reviewsList');
+            const noReviewsMsg = document.getElementById('noReviewsMsg');
+            const reviewNotice = document.getElementById('reviewNotice');
+            const ratingSummary = document.getElementById('ratingSummary');
+
+            let savedReviews = JSON.parse(localStorage.getItem('nex_playstore_reviews')) || [];
+            renderReviews();
+
+            if (clientReviewForm) {
+                clientReviewForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById('clientName').value.trim();
+                    const rating = document.getElementById('clientRating').value;
+                    const comment = document.getElementById('clientComment').value.trim();
+                    const date = new Date().toLocaleDateString();
+
+                    if (name && comment) {
+                        const newReview = {
+                            id: 'rev_' + Date.now(),
+                            name,
+                            rating: parseInt(rating),
+                            comment,
+                            date,
+                            reply: '' // Developer reply storage
+                        };
+
+                        savedReviews.unshift(newReview); // Newest reviews on top like Play Store
+                        localStorage.setItem('nex_playstore_reviews', JSON.stringify(savedReviews));
+                        
+                        reviewNotice.style.display = 'block';
+                        clientReviewForm.reset();
+                        setTimeout(() => {
+                            reviewNotice.style.display = 'none';
+                        }, 4000);
+                        renderReviews();
+                    }
+                });
+            }
+
+            function renderReviews() {
+                if (savedReviews.length > 0) {
+                    if (noReviewsMsg) noReviewsMsg.style.display = 'none';
+                    
+                    // Calculate average rating summary
+                    const totalScore = savedReviews.reduce((sum, r) => sum + r.rating, 0);
+                    const avgScore = (totalScore / savedReviews.length).toFixed(1);
+                    ratingSummary.textContent = `⭐ ${avgScore} / 5 (${savedReviews.length} review${savedReviews.length > 1 ? 's' : ''})`;
+
+                    reviewsList.innerHTML = savedReviews.map(r => `
+                        <div style="border-bottom: 1px solid var(--border-color); padding: 20px 0;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                                <strong style="color: var(--text-dark); font-size: 1rem;">${escapeHtml(r.name)}</strong>
+                                <span style="font-size: 0.8rem; color: var(--text-muted);">${r.date}</span>
+                            </div>
+                            <div style="color: #f59e0b; font-size: 0.9rem; margin-bottom: 8px;">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
+                            <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 12px; line-height: 1.5;">${escapeHtml(r.comment)}</p>
+                            
+                            ${r.reply ? `
+                                <div style="background: #f1f5f9; border-left: 3px solid var(--primary); padding: 12px 15px; border-radius: 0 8px 8px 0; margin-top: 10px; margin-bottom: 12px;">
+                                    <div style="font-size: 0.85rem; font-weight: 600; color: var(--primary); margin-bottom: 3px;">Response from Nex.dev</div>
+                                    <p style="font-size: 0.9rem; color: var(--text-dark);">${escapeHtml(r.reply)}</p>
+                                </div>
+                            ` : ''}
+
+                            <!-- Local Developer Action Controls -->
+                            <div style="display: flex; gap: 8px; align-items: center; margin-top: 10px; flex-wrap: wrap;">
+                                <button onclick="window.toggleReplyBox('${r.id}')" style="background: none; border: 1px solid var(--border-color); padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; color: var(--text-muted);">💬 ${r.reply ? 'Edit Reply' : 'Reply'}</button>
+                                <button onclick="window.deleteReview('${r.id}')" style="background: none; border: 1px solid #fecaca; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; color: var(--error-color);">🗑️ Remove</button>
+                            </div>
+
+                            <div id="replyBox_${r.id}" style="display: none; margin-top: 10px; background: #f8fafc; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color);">
+                                <textarea id="replyText_${r.id}" rows="2" placeholder="Write developer reply..." style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.9rem; margin-bottom: 8px; font-family: inherit;"></textarea>
+                                <button onclick="window.saveReply('${r.id}')" style="background: var(--primary); color: white; border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; cursor: pointer;">Post Reply</button>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    if (noReviewsMsg) noReviewsMsg.style.display = 'block';
+                    ratingSummary.textContent = '';
+                    reviewsList.innerHTML = `<p style="color: var(--text-muted); font-style: italic;" id="noReviewsMsg">No reviews yet. Be the first to leave a review!</p>`;
+                }
+            }
+
+            // Global developer actions for local preview testing
+            window.toggleReplyBox = function(id) {
+                const box = document.getElementById(`replyBox_${id}`);
+                box.style.display = box.style.display === 'none' ? 'block' : 'none';
+            };
+
+            window.saveReply = function(id) {
+                const text = document.getElementById(`replyText_${id}`).value.trim();
+                if (text) {
+                    savedReviews = savedReviews.map(r => r.id === id ? {...r, reply: text} : r);
+                    localStorage.setItem('nex_playstore_reviews', JSON.stringify(savedReviews));
+                    renderReviews();
+                }
+            };
+
+            window.deleteReview = function(id) {
+                if (confirm('Are you sure you want to remove this review?')) {
+                    savedReviews = savedReviews.filter(r => r.id !== id);
+                    localStorage.setItem('nex_playstore_reviews', JSON.stringify(savedReviews));
+                    renderReviews();
+                }
+            };
+
+            function escapeHtml(str) {
+                if (!str) return '';
+                return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+            }
+        });
+    </script>
+</body>
+</html>
